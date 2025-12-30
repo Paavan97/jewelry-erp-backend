@@ -28,6 +28,7 @@ Thumbs.db
 *~
 
 # Prisma
-prisma/migrations/
+# Note: migrations/ should be committed to git
+# Only ignore migration artifacts if needed
 
 
