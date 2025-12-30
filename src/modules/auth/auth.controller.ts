@@ -4,7 +4,9 @@ import { authService } from './auth.service';
 export const authController = {
   async login(req: Request, res: Response, next: NextFunction) {
     try {
-      const result = await authService.login(req.body);
+      const ip = req.ip || req.socket.remoteAddress || undefined;
+      const userAgent = req.headers['user-agent'] || undefined;
+      const result = await authService.login(req.body, ip, userAgent);
       res.status(200).json({
         success: true,
         data: result,

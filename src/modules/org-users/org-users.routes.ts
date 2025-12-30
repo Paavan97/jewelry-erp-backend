@@ -12,6 +12,9 @@ router.use(requireRole(UserRole.ORG_ADMIN));
 
 router.get('/users', orgUsersController.getAllUsers);
 router.post('/users', orgUsersController.createUser);
+router.put('/users/:id', orgUsersController.updateUser);
+router.patch('/users/:id/status', orgUsersController.toggleUserStatus);
+router.patch('/users/:id/password', orgUsersController.resetUserPassword);
 
 export default router;
 

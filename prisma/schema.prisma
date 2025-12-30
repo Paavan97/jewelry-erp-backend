@@ -39,7 +39,44 @@ model User {
   email        String       @unique
   passwordHash String
   role         UserRole
+  isActive     Boolean      @default(true)
   createdAt    DateTime     @default(now())
   organization Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
+model ActivityLog {
+  id          BigInt    @id @default(autoincrement())
+  organizationId BigInt?  @map("organization_id")
+  userId      BigInt?   @map("user_id")
+  userName    String    @map("user_name") @db.VarChar(255)
+  userRole    String    @map("user_role") @db.VarChar(100)
+  module      String    @db.VarChar(100)
+  action      String    @db.VarChar(100)
+  entityType  String?   @map("entity_type") @db.VarChar(100)
+  entityId    BigInt?   @map("entity_id")
+  description String?   @db.Text
+  metadata    Json?
+  ipAddress   String?   @map("ip_address") @db.VarChar(100)
+  userAgent   String?   @map("user_agent") @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([organizationId], name: "idx_activity_logs_organization_id")
+  @@index([userId], name: "idx_activity_logs_user_id")
+  @@index([module], name: "idx_activity_logs_module")
+  @@index([action], name: "idx_activity_logs_action")
+  @@index([createdAt], name: "idx_activity_logs_created_at")
+  @@map("activity_logs")
+}
+
+model OrganizationConfig {
+  id             BigInt       @id @default(autoincrement())
+  organizationId BigInt       @unique @map("organization_id")
+  businessType   BusinessType @map("business_type")
+  config         Json
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  @@index([businessType], name: "idx_organization_configs_business_type")
+  @@map("organization_configs")
 }
 
