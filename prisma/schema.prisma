@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum BusinessType {
+  RETAILER
+  WHOLESALER
+  MANUFACTURER
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ORG_ADMIN
+  STAFF
+}
+
+model Organization {
+  id          String       @id @default(uuid())
+  name        String
+  industry    String       @default("jewelry")
+  isActive    Boolean      @default(true)
+  businessType BusinessType
+  createdAt   DateTime     @default(now())
+  users       User[]
+}
+
+model User {
+  id           String       @id @default(uuid())
+  orgId        String?
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         UserRole
+  createdAt    DateTime     @default(now())
+  organization Organization? @relation(fields: [orgId], references: [id], onDelete: Cascade)
+}
+
